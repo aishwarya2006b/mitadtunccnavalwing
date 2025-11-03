@@ -1,0 +1,2054 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCC | MIT ADT University</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #003366;
+            --secondary: #FFD700;
+            --accent: #C8102E;
+            --light: #F8F9FA;
+            --dark: #212529;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), #104E8B);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-right: 15px;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.7)), 
+                        url('D:/CODE/new/images/DSC_2792.JPG') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--secondary);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--secondary);
+            margin-left: 1rem;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: var(--primary);
+        }
+        
+        /* About Section */
+        .section {
+            padding: 6rem 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 4px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 25%;
+        }
+        
+        .about-container {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, var(--primary), #104E8B);
+            padding: 4rem 0;
+            color: white;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            min-width: 200px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Events Section */
+        .events {
+            background-color: var(--light);
+        }
+        
+        .events-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .event-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .event-image {
+            height: 400px;
+            overflow: hidden;
+        }
+        
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .event-card:hover .event-image img {
+            transform: scale(1.1);
+        }
+        
+        .event-content {
+            padding: 1.5rem;
+        }
+        
+        .event-date {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .event-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+        
+        .event-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        /*Titable style*/
+    
+    .timetable-card {
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+        margin: 2rem 0;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 1rem;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: var(--primary);
+        color: white;
+    }
+
+    tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    strong {
+        color: var(--primary);
+    }
+    
+
+/* Faculty Styles */
+
+.faculty-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 2rem;
+}
+
+.faculty-member {
+    text-align: center;
+    max-width: 200px;
+    background-color: var(--light);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.faculty-member:hover {
+    transform: translateY(-5px);
+}
+
+.faculty-member img {
+    width: 100%;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    border: 2px solid var(--primary);
+}
+
+
+        /* Gallery Section */
+        <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        .gallery-item {
+            margin: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            overflow: hidden;
+            background-color: #fff;
+            width: 300px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+        }
+        .description {
+            padding: 10px;
+            text-align: center;
+        }
+        
+   
+        /* Contact Section */
+        .contact {
+            background-color: white;
+        }
+        
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-card {
+            background-color: var(--light);
+            border-left: 4px solid var(--secondary);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .contact-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+        
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary);
+        }
+        
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .footer-col h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-col p {
+            margin-bottom: 1rem;
+        }
+        
+        .quick-links {
+            list-style: none;
+        }
+        
+        .quick-links li {
+            margin-bottom: 0.7rem;
+        }
+        
+        .quick-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .quick-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .logo {
+                margin-bottom: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                display: block;
+                margin: 0 auto 1rem;
+                width: 80%;
+                max-width: 250px;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .stat-item {
+                min-width: 150px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="D:\CODE\new\images\Emblem_of_National_Cadet_Corps_(India).png" alt="NCC and MIT ADT University combined logo with emblem insignia">
+                <div class="logo-text">
+                    <h1>MIT ADT University NAVAL WING</h1>
+                    <p>3 MAHARASHTRA NAVAL UNIT</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Build Leader, Build Nation</h1>
+            <p>Empowering youth through discipline, leadership and military training since 1948. Join the National Cadet Corps at MIT ADT University and discover your potential.</p>
+            <a href="#about" class="btn">Learn More</a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfHjYX6Q0hwIIj_0_jLXwGGByZriwxG40GGrllPccnCk_vKwQ/viewform?usp=header" class="btn btn-outline">Join NCC Naval Wing</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="section-title">
+            <h2>About NCC</h2>
+        </div>
+        <div class="about-container">
+            <div class="about-text">
+                <h3>Unity and Discipline</h3>
+                <p>The National Cadet Corps (NCC) is the largest uniformed youth organization in India. Our mission is to develop character, comradeship, discipline, leadership, secular outlook, spirit of adventure and sportsmanship among the youth of the country.</p>
+                <p>At MIT ADT University, we provide comprehensive training that fosters a sense of patriotism and national unity among cadets. Our program includes both military and adventure activities designed to develop leadership qualities among students.</p>
+                <p>NCC cadets benefit from soft skills and personality development programs that prepare them for professional and personal success.</p>
+                <a href="#activities" class="btn">Our Activities</a>
+            </div>
+            <div class="about-image">
+                <img src="D:\CODE\new\images\IMG_8073.JPG" alt="Group of NCC cadets in uniform standing at attention during morning parade at MIT ADT University campus">
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-text">Active Cadets</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">30+</div>
+                <div class="stat-text">Annual Events</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">75</div>
+                <div class="stat-text">Years Legacy of NCC </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">20+</div>
+                <div class="stat-text">Camps</div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- Hierarchical Section -->
+<section class="section hierarchy" id="hierarchy">
+    <div class="section-title">
+        <h2>Chain Of Command</h2>
+    </div>
+    <div class="hierarchy-container">
+        <div class="hierarchy-item cc">
+            <h3>Cadet Captain (CC)</h3>
+            <img src="D:\CODE\new\5-removebg-preview.png" alt="Commanding Officer" class="hierarchy-image">
+            <p>CC Avneet Bhatt</p>
+        </div>
+        <div class="lc-container">
+            <div class="hierarchy-item lc">
+                <h3>Petty Officer(PO Cdt)</h3>
+                <img src="D:\CODE\new\images\khot.JPG" alt="Leading Cadet 1" class="hierarchy-image">
+                <p>PO Cdt Prathamesh Khot</p>
+            </div>
+            <div class="hierarchy-item lc">
+                <h3>Petty Officer(PO Cdt)</h3>
+                <img src="D:\CODE\new\new photo.png" alt="Leading Cadet 2" class="hierarchy-image">
+                <p>PO Cdt Aishwarya Patil</p>
+            </div>
+            <div class="hierarchy-item lc">
+                <h3>Petty Officer(PO Cdt)</h3>
+                <img src="D:\CODE\new\images\saihil.jpg" alt="Leading Cadet 3" class="hierarchy-image">
+                <p>PO Cdt Sahil Sawant</p>
+            </div>
+        </div>
+        <div class="lc-container">
+            <div class="hierarchy-item lc">
+                <h3>Leading Cadet (LC)</h3>
+                <img src="D:\CODE\new\images\krrrish.jpg" alt="Leading Cadet 4" class="hierarchy-image">
+                <p>Ldg Cdt Krishna Kayasth</p>
+            </div>
+            <div class="hierarchy-item lc">
+                <h3>Leading Cadet (LC)</h3>
+                <img src="D:\CODE\new\images\juily.jpg" alt="Leading Cadet 5" class="hierarchy-image">
+                <p>Ldg Cdt Juily Bagate</p>
+            </div>
+            <div class="hierarchy-item lc">
+                <h3>Leading Cadet (LC)</h3>
+                <img src="D:\CODE\new\images\prath.jpg" alt="Leading Cadet 6" class="hierarchy-image">
+                <p>Ldg Cdt Prathmesh Gaikwad</p>
+            </div>
+            <div class="hierarchy-item lc">
+                <h3>Leading Cadet (LC)</h3>
+                <img src="D:\CODE\new\images\satpute.jpg" alt="Leading Cadet 7" class="hierarchy-image">
+                <p>Ldg Cdt Siddharth Satpute</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+    <!-- Events Section -->
+    <section class="section events" id="events">
+        <div class="section-title">
+            <h2>Events</h2>
+        </div>
+        
+
+
+            <div class="events-container">
+            <div class="event-card">
+                <a href="D:\CODE\new\alc.html">
+                <div class="event-image">
+                    <img src="D:\CODE\new\images\avneeet.jpg" alt="NCC cadets participating in Republic Day parade practice with flags and uniforms">
+                </div>
+                </a>
+                <div class="event-content">
+                    <span class="event-date">4 August 2025- 14 August 2025</span>
+                    <h3 class="event-title">Advance Leadership Camp</h3>
+                    <div class="event-meta">
+
+                        <span><i class="fas fa-map-marker-alt"></i> Nagpur</span>
+                    </div>
+                    <p>Cdt Capt Avneet Bhatt represented MIT ADT University at the Advance Leadership Camp, showcasing exceptional leadership and commitment to NCC values.</p>
+                </div>
+            </div>
+            
+            <div class="event-card">
+                <a href="D:\CODE\new\krishna.html">
+                <div class="event-image">
+                    <img src="D:\CODE\new\images\krishna.png " alt="Cadets engaged in rock climbing activity during adventure camp in hilly terrain">
+                </div>
+                </a>
+                <div class="event-content">
+                    <span class="event-date">17-24 Nov 2024</span>
+                    <h3 class="event-title">All India Sardar Patel Narmada Trek</h3>
+                    <div class="event-meta">
+                        <span><i class="far fa-clock"></i> All Day</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Gujarat</span>
+                    </div>
+                    <p>Leading Cadet Krishna Kayasth participated in the prestigious All India Sardar Patel Narmada Trek, representing the NCC Naval Wing of MIT ADT University.</p>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <a href="D:\CODE\new\shooting.html">
+                <div class="event-image">
+                    <img src="D:\CODE\new\images\diya.jpg" alt="Cadets engaged in rock climbing activity during adventure camp in hilly terrain">
+                </div>
+                </a>
+                <div class="event-content">
+                    <span class="event-date">22-25 Sep 2025</span>
+                    <h3 class="event-title">GV Mavalankar Shooting Camp</h3>
+                    <div class="event-meta">
+                        <span><i class="far fa-clock"></i> All Day</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Kolhapur</span>
+                    </div>
+                    <p>Cdt Diya Jain proudly represented MIT ADT University at the prestigious GV Mavalankar Shooting Camp, showcasing skill, focus, and dedication to marksmanship.</p>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <a href="D:\CODE\new\chaitanya.html">
+                <div class="event-image">
+                    <img src="D:\CODE\new\images\chaitanya.jpg" alt="Cadets engaged in rock climbing activity during adventure camp in hilly terrain">
+                    
+                </div>
+                </a>
+                <div class="event-content">
+                    <span class="event-date">21-30 July 2025</span>
+                    <h3 class="event-title">Military Hospital Attachment Camp</h3>
+                    <div class="event-meta">
+                        <span><i class="far fa-clock"></i> All Day</span>
+                        <span><i class="fas fa-map-marker-alt"></i> AFMC Pune</span>
+                    </div>
+                    <p>Cadet Chaitanya had the opportunity to attend the Military Hospital Attachment Camp held at the Armed Forces Medical College (AFMC), Pune.</p>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <a href="D:\CODE\new\nau_sanik.html">
+                <div class="event-image">
+                    <img src="D:\CODE\new\images\ajinkya and sahil.jpg" alt="Cadets engaged in rock climbing activity during adventure camp in hilly terrain">
+                </div>
+                </a>
+                <div class="event-content">
+                    <span class="event-date">9-19 July 2025</span>
+                    <h3 class="event-title">All India Nau Sainik Camp</h3>
+                    <div class="event-meta">
+                        <span><i class="far fa-clock"></i> All Day</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Nashik</span>
+                    </div>
+                    <p>Cadet Ajinkya and Leading Cadet Sahil proudly represented the NCC Naval Wing of MIT ADT University at the prestigious Nau Sainik Camp (NSC) held in Nashik. </p>
+                </div>
+            </div>
+             <div class="event-card">
+                <div class="event-image">
+                    <img src=" // " alt="Cadets engaged in rock climbing activity during adventure camp in hilly terrain">
+                </div>
+                <div class="event-content">
+                    <span class="event-date">22-25 Feb 2025</span>
+                    <h3 class="event-title">Adventure Camp</h3>
+                    <div class="event-meta">
+                        <span><i class="far fa-clock"></i> All Day</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Lonavala</span>
+                    </div>
+                    <p>4-day residential adventure camp featuring trekking, rock climbing, river crossing and survival training.</p>
+                </div>
+            </div>
+
+            <div class="event-card">
+                 <a href="D:\CODE\new\yaching_reggta.html">
+                <div class="event-image">
+                    <img src="C:\Users\DELL\Downloads\rohann.png" alt="Cadets engaged in rock climbing activity during adventure camp in hilly terrain">
+                   
+                </div>
+                  </a>
+                <div class="event-content">
+                    <span class="event-date">September 2024-25</span>
+                    <h3 class="event-title">  All India Yachting Regatta Camp</h3>
+                    <div class="event-meta">
+                        <span><i class="far fa-clock"></i> All Day</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Lonavala</span>
+                    </div>
+                    <p>Cadet Rohan Singh proudly represented the NCC Naval Wing of MIT ADT University at the prestigious All India Yachting Regatta held in Nagpur. The event brought together top cadets from across the country to compete and showcase their skills in sailing and seamanship.</p>
+                </div>
+              
+            </div>
+
+                        <div class="event-card">
+                 <a href="D:\CODE\new\scuba.html">
+                <div class="event-image">
+                    <img src="D:\CODE\new\images\gaikwad.jpg" alt="Cadets engaged in rock climbing activity during adventure camp in hilly terrain">
+                   
+                </div>
+                  </a>
+                <div class="event-content">
+                    <span class="event-date">October 2024-25</span>
+                    <h3 class="event-title"> Scuba Diving Camp</h3>
+                    <div class="event-meta">
+                        <span><i class="far fa-clock"></i> All Day</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Lonavala</span>
+                    </div>
+                    <p>A specialized Scuba Diving Camp was successfully conducted under the guidance of Ldg Cadet Prathmesh Gaikwad, providing NCC Naval Wing cadets with hands-on underwater training and insight into maritime adventure activities.</p>
+                </div>
+              
+            </div>
+
+        <div class="event-card">
+                <div class="event-image">
+                    <a href="D:\CODE\new\sea.html">
+                    <img src="D:\CODE\new\images\sea attachment camp.png" alt="Cadets engaged in rock climbing activity during adventure camp in hilly terrain">
+                </div>
+                </a>
+                <div class="event-content">
+                    <span class="event-date">22-25 Feb 2025</span>
+                    <h3 class="event-title">Sea Attachment Camp</h3>
+                    <div class="event-meta">
+                        <span><i class="far fa-clock"></i> All Day</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Mumbai</span>
+                    </div>
+                    <p>Cdt Pawan Patil had the opportunity to attend the Sea Training Camp held in Mumbai, organized by the Indian Navy under the National Cadet Corps Naval Wing. The camp aimed to provide cadets with practical exposure to naval life and sea-based operations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+<!-- Activities Section -->
+<section class="section activities" id="activities">
+    <div class="section-title">
+        <h2>Activities</h2>
+    </div>
+    <div class="activities-container">
+        <div class="activity-item">
+            <img src="D:\CODE\new\images\drill.jpg" alt="Drill Practice">
+            <div class="description">
+                <h4>Drill Practice</h4>
+                <p>Enhancing discipline and teamwork through regular drill sessions.</p>
+            </div>
+        </div>
+
+     <div class="activity-item">
+            <img src="D:\CODE\new\images\rigginng.jpg" alt="Drill Practice">
+            <div class="description">
+                <h4>Rigging</h4>
+                <p>Rigging refers to the handling of ropes, knots, and sails — crucial for naval and maritime operations.</p>
+            </div>
+        </div>
+
+        <div class="activity-item">
+            <img src="D:\CODE\new\images\semaphore.jpg" alt="Semaphore Training">
+            <div class="description">
+                <h4>Semaphore Training</h4>
+                <p>Learning communication skills using semaphore flags.</p>
+            </div>
+        </div>
+        <div class="activity-item">
+            <img src="D:\CODE\new\images\boat pulling.jpg" alt="First Aid Workshop">
+            <div class="description">
+                <h4>Boat Pulling</h4>
+                <p>Its setup involves launching the whaler into the water with proper coordination and safety precautions.</p>
+        </div>
+    </div>
+
+    <div class="activity-item">
+            <img src="D:\CODE\new\images\ship.jpg" alt="First Aid Workshop">
+            <div class="description">
+                <h4>Ship Modelling </h4>
+                <p>Ship modelling is a naval training activity where cadets construct miniature ships to understand naval architecture and enhance precision and patience.</p>
+        </div>
+    </div>
+
+    <div class="activity-item">
+            <img src="D:\CODE\new\images\Armed forces preparation.jpg" alt="First Aid Workshop">
+            <div class="description">
+                <h4>Theory Lectures</h4>
+                <p>Regular theory lectures are conducted to provide cadets with foundational knowledge on naval subjects, , and NCC current affairs training.</p>
+        </div>
+    </div>
+   </section>
+
+
+
+
+    <!-- Gallery Section -->
+         <section class="section gallery" id="gallery">
+        <div class="section-title">
+    <h2> Gallery</h2>
+<div class="gallery">
+    <div class="gallery-item">
+        <img src="D:\CODE\new\images\agriculture.jpg" alt="Students arriving for first day of school">
+        <div class="description">
+            <h4>Empowering Rural Agriculture with Modern Techniques</h4>
+            <p>Cadets interacted with local farmers to demonstrate modern agricultural practices aimed at improving crop yield, soil health, and water conservation. Through the use of sustainable technologies, smart farming tools, and awareness programs.</p>
+        </div>
+    </div>
+    <div class="gallery-item">
+        <img src="D:\CODE\new\images\women.jpg" alt="Students conducting science experiments">
+        <div class="description">
+            <h4>International Women’s Day Celebration</h4>
+            <p>For International Women’s Day, the NCC Naval Wing of MIT ADT University proudly hosted Col Suneeta Singh and Surg Capt (Dr) Shabeena Tawar as esteemed guest speakers.</p>
+        </div>
+    </div>
+    <div class="gallery-item">
+        <img src="D:\CODE\new\images\ora.jpg" alt="School soccer team in action">
+        <div class="description">
+            <h4>Career Opportunity Awareness Session at Orphanage</h4>
+            <p>As part of the NCC's social outreach initiative, cadets visited a local orphanage to conduct a Career Opportunity Awareness Session for the resident children.</p>
+        </div>
+    </div>
+    <div class="gallery-item">
+        <img src="D:\CODE\new\images\independence day.JPG" alt="Students presenting science projects">
+        <div class="description">
+            <h3>78th Independence Day Celebration</h3>
+            <p>Under the guidance of CTO Anjali Samen and supported by committed staff and cadets, the event highlighted the dedication and leadership qualities imbibed through NCC training.
+
+The NCC Naval Wing remains committed to grooming future defenders of the nation, celebrating freedom with pride, purpose, and honour.</p>
+        </div>
+    </div>
+    <div class="gallery-item">
+        <img src="C:\Users\DELL\Downloads\education awarenes.jpg" alt="School orchestra performance">
+        <div class="description">
+            <h4>Education Awareness Campaign</h4>
+            <p>The NCC Naval Wing cadets of MIT ADT University organized an Education Awareness Campaign to highlight the vital role of education in shaping individual lives and the future of the nation. The initiative focused on spreading awareness among children and parents in underprivileged and rural communities about the long-term benefits of education.</p>
+        </div>
+    </div>
+    <div class="gallery-item">
+        <img src="D:\CODE\new\images\republic day.JPG" alt="Graduating class photo">
+        <div class="description">
+            <h4>76th Republic Day</h4>
+            <p>On the proud occasion of the 76th Republic Day, the NCC Naval Wing of MIT ADT University participated in the ceremonial parade with great enthusiasm and discipline. The troop was ably led by Cadet Captain Avneet Bhatt, under guidance of CTO Anjali Samen.</p>
+        </div>
+    </div>
+    <div class="gallery-item">
+        <img src="D:\CODE\new\images\plant.png" alt="Students competing in field events">
+        <div class="description">
+            <h4>Plantation Drive</h4>
+            <p>As part of their commitment to environmental sustainability and community service, the cadets of the NCC Naval Wing at MIT ADT University actively participated in a Plantation Drive. The initiative aimed to promote ecological awareness and encourage green practices among the youth.</p>
+        </div>
+    </div>
+    <div class="gallery-item">
+        <img src="C:\Users\DELL\Downloads\aga khan.jpg" alt="Student artwork display">
+        <div class="description">
+            <h4>World Heritage Day -At Aga Khan Palace</h4>
+            <p>On the occasion of World Heritage Day, the cadets of the NCC Naval Wing, MIT ADT University, visited the historic Aga Khan Palace to spread awareness about the importance of preserving our cultural and architectural heritage.</p>
+        </div>
+    </div>
+    <div class="gallery-item">
+        <img src="D:\CODE\new\images\trekki.jpg" alt="Students reading in school library">
+        <div class="description">
+            <h4>Trekking Expedition to Rajgad Fort</h4>
+            <p>As part of its adventure and fitness initiatives, the NCC Naval Wing of MIT ADT University organized a trekking expedition to Rajgad Fort, one of Maharashtra’s most historic hill forts and a symbol of Maratha pride.</p>
+        </div>
+    </div>
+    <div class="gallery-item">
+        <img src="C:\Users\DELL\Downloads\ncc day.JPG" alt="Debate competition in progress">
+        <div class="description">
+            <h4>NCC Day Celebration</h4>
+            <p>The NCC Naval Wing of MIT ADT University proudly celebrated NCC Day with great enthusiasm and patriotic spirit. The event showcased the values of Unity and Discipline, the core motto of the National Cadet Corps.</p>
+        </div>
+    </div>
+   </section>
+
+
+
+   <!-- Timetable Section -->
+<section class="section timetable" id="timetable">
+    <div class="section-title">
+        <h2>Training Plan</h2>
+    </div>
+    <div class="timetable-container">
+        <div class="timetable-card">
+            <h4>Saturday Fallin Schedule</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sr. No</th>
+                        <th>Time</th>
+                        <th>Activity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>0730 hrs</td>
+                        <td><strong>MUSTER</strong></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>0730 - 0930 hrs</td>
+                        <td>
+                            <strong>Drill:</strong> Ceremonial Drill; Foot Drill; Arms Drill; Rifle Drill
+                        </td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <strong>Physical Training:</strong> Strength Training; Endurance Training; Daud ke Kadam Daal
+                        </td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <strong>Sports:</strong> Volleyball; Tug of War; Badminton; Kho Kho
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>0930 - 1000 hrs</td>
+                        <td><strong>Stand Easy</strong></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>1000 - 1300 hrs</td>
+                        <td>
+                            <strong>Special Subject Lectures</strong>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <strong>Common Subject Lectures</strong>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <strong>Armed Forces Preparation Centre Training Session:</strong> 
+                            Combined Defence Service (CDS) & Air Force Common Admission Test (AFCAT) 
+                            <br>
+                            [TAT, WAT, SRT, GD, GPE, Lecturette, OIR, Current Affairs, PPDT]
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>1300 hrs</td>
+                        <td><strong>VISARJAN</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Faculty Section -->
+<section class="section faculty" id="faculty">
+    <div class="section-title">
+        <h2>Our Faculty</h2>
+    </div>
+    <div class="faculty-container">
+        <div class="faculty-member">
+            <img src="D:\CODE\new\images\anjali_maam.jpg" alt="Captain John Doe">
+            <h4>CTO Anjali Samen</h4>
+            <p>Naval Wing </p>
+        </div>
+        <div class="faculty-member">
+            <img src="D:\CODE\new\images\brig sir .png" alt="Lieutenant Jane Smith">
+            <h4>Brig. Mangesh Vitekar (Retd) </h4>
+            <p>Director of NCC </p>
+            <p>At MIT ADT University</p>
+        </div>
+    </div>
+</section>
+
+
+
+
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCC | MIT ADT University</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #003366;
+            --secondary: #FFD700;
+            --accent: #C8102E;
+            --light: #F8F9FA;
+            --dark: #212529;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), #104E8B);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-right: 15px;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.7)), 
+                        url('D:/CODE/new/images/DSC_2792.JPG') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--secondary);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--secondary);
+            margin-left: 1rem;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: var(--primary);
+        }
+        
+        /* About Section */
+        .section {
+            padding: 6rem 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 4px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 25%;
+        }
+        
+        .about-container {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, var(--primary), #104E8B);
+            padding: 4rem 0;
+            color: white;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            min-width: 200px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Events Section */
+        .events {
+            background-color: var(--light);
+        }
+        
+        .events-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .event-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .event-image {
+            height: 400px;
+            overflow: hidden;
+        }
+        
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .event-card:hover .event-image img {
+            transform: scale(1.1);
+        }
+        
+        .event-content {
+            padding: 1.5rem;
+        }
+        
+        .event-date {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .event-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+        
+        .event-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        /* Timetable Styles */
+        .timetable-container {
+        max-width: 800px;
+        margin: 0 auto; /* Center the container */
+        display: flex; /* Use flexbox for centering */
+        justify-content: center; /* Center horizontally */
+}
+
+    .timetable-card {
+    background-color: var(--light);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(61, 33, 129, 0.1);
+    padding: 2rem;
+    transition: transform 0.3s ease;
+    width: 100%; /* Make the card take full width of the container */
+}
+
+table {
+    width: 100%; /* Ensure the table takes full width of the card */
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th, td {
+    border: 1px solid var(--primary);
+    padding: 0.8rem;
+    text-align: center;
+}
+
+th {
+    background-color: var(--secondary);
+    color: var(--primary);
+}
+
+/* Hierarchy Styles */
+.hierarchy-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center the items */
+    margin: 0 auto;
+}
+
+.hierarchy-item {
+    background-color: var(--light);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    margin: 1rem;
+    text-align: center;
+}
+
+.cc {
+    flex: 1 1 100%; /* Make CC take full width */
+}
+
+.lc-container {
+    display: flex;
+    justify-content: center; /* Center the Leading Cadets */
+    flex-wrap: wrap; /* Allow wrapping if necessary */
+    margin: 0.5rem 0; /* Space between rows */
+}
+
+.lc {
+    flex: 1 1 150px; /* Adjust width of Leading Cadets */
+    margin: 0 1rem; /* Space between Leading Cadets */
+}
+
+.hierarchy-image {
+    width: 80%; /* Make the image responsive */
+    height: auto; /* Maintain aspect ratio */
+    border-radius: 10px; /* Optional: Rounded corners */
+    margin-bottom: 1rem; /* Space below the image */
+}
+
+
+/* Faculty Styles */
+.faculty-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 2rem;
+}
+
+.faculty-member {
+    text-align: center;
+    max-width: 200px;
+    background-color: var(--light);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.faculty-member:hover {
+    transform: translateY(-5px);
+}
+
+.faculty-member img {
+    width: 100%;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    border: 2px solid var(--primary);
+}
+
+/* Activities Section */
+.activities-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+.activity-item {
+    margin: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #fff;
+    width: 300px; /* Adjust width as needed */
+    text-align: center;
+}
+.activity-item img {
+    width: 100%;
+    height: auto;
+}
+.description {
+    padding: 10px;
+    text-align: center;
+}
+
+
+        /* Gallery Section */
+        <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        .gallery-item {
+            margin: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            overflow: hidden;
+            background-color: #fff;
+            width: 300px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+        }
+        .description {
+            padding: 10px;
+            text-align: center;
+        }
+        
+   
+        /* General Styles for the Contact Section */
+.section.contact {
+    padding: 4rem 2rem; /* Padding for the section */
+    background-color: #f9f9f9; /* Light background color */
+}
+
+/* Title Styles */
+.section-title {
+    text-align: center; /* Center the title */
+    margin-bottom: 2rem; /* Space below the title */
+}
+
+.section-title h2 {
+    font-size: 2.5rem; /* Font size for the title */
+    color: var(--primary); /* Primary color for the title */
+}
+
+/* Contact Container Styles */
+.contact-container {
+    display: flex; /* Flexbox for layout */
+    flex-direction: column; /* Stack items vertically */
+    gap: 2rem; /* Space between items */
+}
+
+/* Contact Info Card Styles */
+.contact-info {
+    display: flex; /* Flexbox for contact cards */
+    flex-direction: column; /* Stack cards vertically */
+    gap: 1.5rem; /* Space between cards */
+}
+
+.contact-card {
+    background-color: white; /* White background for cards */
+    padding: 1.5rem; /* Padding inside cards */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+.contact-card h4 {
+    margin-bottom: 1rem; /* Space below card heading */
+    color: var(--primary); /* Primary color for headings */
+}
+
+/* Contact Message Styles */
+.contact-message {
+    text-align: center; /* Center the message */
+}
+
+.contact-message h4 {
+    margin-bottom: 1rem; /* Space below heading */
+    color: var(--primary); /* Primary color for heading */
+}
+
+/* Creative Section Styles */
+.creative-section {
+    background-color: var(--light); /* Light background for contrast */
+    padding: 2rem; /* Add padding */
+    border-radius: 10px; /* Rounded corners */
+    text-align: center; /* Center text */
+    margin-top: 2rem; /* Space above the section */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+.creative-section h4 {
+    color: var(--primary); /* Primary color for the heading */
+    margin-bottom: 1rem; /* Space below heading */
+}
+
+.creative-section p {
+    margin-bottom: 1rem; /* Space between paragraphs */
+}
+
+/* Image Container Styles */
+.image-container {
+    margin: 1.5rem 0; /* Space above and below the image */
+}
+
+.image-container img {
+    max-width: 50%; /* Responsive image */
+    height: auto; /* Maintain aspect ratio */
+    border-radius: 10px; /* Optional: Rounded corners */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Optional: Subtle shadow */
+}
+
+/* Social Links Styles */
+.social-links {
+    display: flex; /* Flexbox for social icons */
+    justify-content: center; /* Center the icons */
+    gap: 1rem; /* Space between icons */
+    margin-top: 1rem; /* Space above icons */
+}
+
+.social-links a {
+    display: flex; /* Flexbox for icon */
+    justify-content: center; /* Center icon */
+    align-items: center; /* Center icon vertically */
+    width: 40px; /* Width of icon */
+    height: 40px; /* Height of icon */
+    background-color: #333; /* Background color for icons */
+    color: white; /* Icon color */
+    border-radius: 50%; /* Circular icons */
+    transition: background-color 0.3s ease; /* Transition for hover effect */
+}
+
+.social-links a:hover {
+    background-color: var(--secondary); /* Change background on hover */
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .contact-container {
+        flex-direction: column; /* Stack items vertically on smaller screens */
+    }
+
+    .contact-info {
+        flex-direction: column; /* Stack cards vertically on smaller screens */
+    }
+}
+
+
+
+        /* map */
+.map-container {
+    display: flex; /* Use flexbox for centering */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically if needed */
+    max-width: 100%; /* Ensure it doesn't exceed the width of the parent */
+    margin: 0 auto; /* Center the container */
+    border-radius: 10px; /* Optional: Add rounded corners */
+    overflow: hidden; /* Optional: Hide overflow */
+}
+iframe {
+    width: 100%; /* Make the iframe take full width of the container */
+    height: 450px; /* Set a fixed height */
+    max-width: 600px; /* Set a max width for the iframe */
+    border: 0; /* Remove border */
+}
+
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .footer-col h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-col p {
+            margin-bottom: 1rem;
+        }
+        
+        .quick-links {
+            list-style: none;
+        }
+        
+        .quick-links li {
+            margin-bottom: 0.7rem;
+        }
+        
+        .quick-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .quick-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .logo {
+                margin-bottom: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                display: block;
+                margin: 0 auto 1rem;
+                width: 80%;
+                max-width: 250px;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .stat-item {
+                min-width: 150px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="D:\CODE\new\images\Emblem_of_National_Cadet_Corps_(India).png" alt="NCC and MIT ADT University combined logo with emblem insignia">
+                <div class="logo-text">
+                    <h1>MIT ADT University NAVAL WING</h1>
+                    <p>3 MAHARASHTRA NAVAL UNIT</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+
+<!-- Contact Section -->
+<section class="section contact" id="contact">
+    <div class="section-title">
+        <h2>Contact Us</h2>
+    </div>
+    <div class="contact-container">
+        <div class="contact-info">
+            <div class="contact-card">
+                <h4>Enrollment Information</h4>
+                <p>Enrollment for the NCC Naval Wing at MIT ADT University opens every year in the month of September. Students currently in their First or Second Year from any department are eligible to apply. Interested cadets must be willing to participate in regular parades, camps, and Naval training activities. Selection is based on physical fitness, discipline, and interest in service. Ensure all form details are accurate and required documents are submitted. Shortlisted candidates will be informed for physical tests and document verification.</p>
+            </div>
+            <div class="contact-card">
+                <h4>Contact</h4>
+                <p><i class="fas fa-envelope"></i> ncc@mituniversity.edu.in</p>
+                <p><i class="fas fa-phone"></i> +91 9552153662</p>
+                <p><i class="fas fa-map-marker-alt"></i> MIT ADT University, Loni Kalbhor, Pune, Maharashtra</p>
+            </div>
+            <div class="contact-card">
+                <h4>Training Schedule</h4>
+                <p><strong>Every Saturday:</strong> 7:30 AM - 12:30 PM</p>
+                <p><strong>Regular Classes:</strong>  4:30 PM - 06:30 PM</p>
+            </div>
+        </div>
+        <div class="contact-message">
+            <h4>Enrollment Form</h4>
+            <p>If you are interested in joining the NCC Naval Wing, please fill out the <a href="https://docs.google.com/forms/d/e/1FAIpQLSfHjYX6Q0hwIIj_0_jLXwGGByZriwxG40GGrllPccnCk_vKwQ/viewform?usp=header" target="_blank">Enrollment Form</a>.</p>
+        </div>
+   </div>
+    <div class="creative-section">
+        <h4>We’re Here to Help!</h4>
+        <p>Have any questions or need assistance? Don’t hesitate to reach out! Our team is ready to support you in your journey with the NCC.</p>
+        <p>Follow us on our social media channels for updates and events!</p>
+        
+        <!-- Add an Image Here -->
+        <div class="image-container">
+            <img src="C:\Users\DELL\Downloads\trio.png" alt="NCC Team" />
+        </div>
+        <div class="social-links">
+           
+            <a href="https://www.instagram.com/naval_ncc_mit_adt?igsh=MWFvNDdyaGljeTdrYQ=="><i class="fab fa-instagram"></i></a>
+            <a href="https://chat.whatsapp.com/CHWpxGv7DNrGEMXltQivG1"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="section map" id="map">
+    <div class="section-title">
+        <h2>Our Location</h2>
+    </div>
+    <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.821144994604!2d74.0258255737196!3d18.491758970056615!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2e9ec79ff61a7%3A0xb0391859c0870d43!2sMIT%20ADT%20Sports%20complex!5e0!3m2!1sen!2sin!4v1753905880557!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>About NCC</h3>
+                <p>The National Cadet Corps is a youth development movement that provides military, adventure and community service opportunities to university students across India.</p>
+                <div class="social-links">
+                   
+                    <a href="https://www.instagram.com/naval_ncc_mit_adt?igsh=MWFvNDdyaGljeTdrYQ=="><i class="fab fa-instagram"></i></a>
+                    <a href="https://chat.whatsapp.com/CHWpxGv7DNrGEMXltQivG1"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="quick-links">
+                    <li><a href="https://indiancc.mygov.in" target="_blank">Official NCC Website</a></li>
+                    <li><a href="https://mituniversity.ac.in" target="_blank">MIT ADT University</a></li>
+                    <li><a href="#events"> Events</a></li>
+                    <li><a href="#gallery">Photo Gallery</a></li>
+                    <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfHjYX6Q0hwIIj_0_jLXwGGByZriwxG40GGrllPccnCk_vKwQ/viewform?usp=header ">Enrollment Form</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> NCC Office, Sports Complex, MIT ADT University, Loni Kalbhor, Pune, Maharashtra</p>
+                <p><i class="fas fa-phone"></i> +91 9552153662</p>
+                <p><i class="fas fa-envelope"></i> ncc@mituniversity.edu.in</p>
+            </div>
+        </div>
+       
+
